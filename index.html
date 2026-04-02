@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CuatroNueveUno - Your Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      transition: background 0.3s;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .nav-logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #1a1a2e;
+      text-decoration: none;
+    }
+    .nav-links { list-style: none; display: flex; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #4361ee; }
+
+    /* ── Hamburger (mobile) ── */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: #1a1a2e;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ── Sections (full-viewport scroll) ── */
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 2rem;
+    }
+    .section-inner {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #4361ee;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+      line-height: 1.15;
+    }
+    .section-text {
+      font-size: 1.15rem;
+      color: #555;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+    }
+
+    /* ── Hero (Section 1 - Name) ── */
+    #hero {
+      background: linear-gradient(160deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+    }
+    #hero .section-label { color: #a5b4fc; }
+    #hero .section-title { font-size: clamp(2.5rem, 7vw, 5rem); }
+    #hero .section-text { color: #c7d2fe; }
+    .hero-tagline {
+      font-size: 1.3rem;
+      color: #c7d2fe;
+      margin-bottom: 2rem;
+    }
+    .scroll-hint {
+      margin-top: 3rem;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint svg {
+      width: 32px;
+      height: 32px;
+      stroke: #a5b4fc;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    /* ── What We Do (Section 2) ── */
+    #what-we-do { background: #f8f9fc; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+      text-align: left;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    /* ── Vision (Section 3) ── */
+    #vision { background: #fff; }
+    .vision-quote {
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      font-style: italic;
+      color: #333;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      position: relative;
+      padding: 0 2rem;
+    }
+    .vision-quote::before {
+      content: "\201C";
+      font-size: 5rem;
+      color: #4361ee;
+      position: absolute;
+      top: -1.5rem;
+      left: -0.5rem;
+      line-height: 1;
+    }
+
+    /* ── Contact (Section 4) ── */
+    #contact {
+      background: linear-gradient(160deg, #1a1a2e, #16213e);
+      color: #fff;
+    }
+    #contact .section-label { color: #a5b4fc; }
+    #contact .section-text { color: #c7d2fe; }
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      background: #4361ee;
+      border: none;
+      border-radius: 50px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn:hover {
+      background: #3a56d4;
+      transform: translateY(-2px);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #0f0c29;
+      color: #888;
+      font-size: 0.85rem;
+    }
+
+    /* ── Scroll animations ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        flex-direction: column;
+        padding: 1.5rem 2rem;
+        gap: 1.2rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      }
+      .nav-links.open { display: flex; }
+      section { padding: 80px 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">YourCompany</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#what-we-do">What We Do</a></li>
+        <li><a href="#vision">Vision</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Section 1: Name / Hero -->
+  <section id="hero">
+    <div class="section-inner fade-in">
+      <p class="section-label">Welcome to</p>
+      <h1 class="section-title">YourCompany</h1>
+      <p class="hero-tagline">A short tagline that describes your business in one line.</p>
+      <div class="scroll-hint">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: What We Do -->
+  <section id="what-we-do">
+    <div class="section-inner fade-in">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Delivering Excellence</h2>
+      <p class="section-text">
+        Write a brief overview of your company's core services or products here. This text is meant to be replaced with your own content.
+      </p>
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">&#9883;</div>
+          <h3>Service One</h3>
+          <p>Describe your first key service or product offering here.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9881;</div>
+          <h3>Service Two</h3>
+          <p>Describe your second key service or product offering here.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9733;</div>
+          <h3>Service Three</h3>
+          <p>Describe your third key service or product offering here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Vision -->
+  <section id="vision">
+    <div class="section-inner fade-in">
+      <p class="section-label">Our Vision</p>
+      <h2 class="section-title">Where We're Headed</h2>
+      <div class="vision-quote">
+        Write your company's vision statement here. This should capture the future your company is working toward and the impact you want to make.
+      </div>
+      <p class="section-text">
+        Expand on your vision with supporting details. Talk about your values, your long-term goals, and what sets you apart from the rest.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section 4: Contact -->
+  <section id="contact">
+    <div class="section-inner fade-in">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's Work Together</h2>
+      <p class="section-text">
+        Ready to start a conversation? Reach out and we'll get back to you as soon as possible.
+      </p>
+      <a href="contact.html" class="btn">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 YourCompany. All rights reserved.
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Close menu on link click (mobile)
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Scroll fade-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
